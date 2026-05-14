@@ -21,11 +21,13 @@ async def main():
 
     tools=await client.get_tools()
 
-    llm = AzureChatOpenAI(azure_endpoint=endpoint,api_key=subscription_key,api_version=api_version)
-    agent = create_agent(llm, tools, system_prompt="you are helful assistant")
-    weather_response = await agent.ainvoke(
-        {"messages": [{"role": "user", "content": "what is the weather in delhi?"}]}
-    )
-    print("Weather response:", weather_response['messages'][-1].content)
+    llm = AzureChatOpenAI(azure_endpoint=endpoint,api_key=subscription_key,api_version=api_version).bind_tools(tools)
+    # agent = create_agent(llm, tools, system_prompt="you are helful assistant")
+    # weather_response = await agent.ainvoke(
+    #     {"messages": [{"role": "user", "content": "what is the weather in delhi?"}]}
+    # )
+    # print("Weather response:", weather_response['messages'][-1].content)
+    res=llm.invoke("weather in noida in india")
+    print("Weather response:", res)
 
 asyncio.run(main())

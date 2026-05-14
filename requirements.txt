@@ -3,3 +3,5 @@ langchain-mcp-adapters
 mcp
 langgraph
 langchain
+fastapi
+uvicorn
