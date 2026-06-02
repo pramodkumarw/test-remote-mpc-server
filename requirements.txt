@@ -1,7 +1,8 @@
 langchain-openai
 langchain-mcp-adapters
-mcp
 langgraph
+langchain-core
 langchain
 fastapi
+mcp
 uvicorn
